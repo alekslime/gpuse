@@ -1,28 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const currentUser = JSON.parse(localStorage.getItem('gpuse_current_user') || 'null');
-  const headerNav = document.querySelector('header.nav');
-  const actionBtn = headerNav ? headerNav.querySelector('a.btn') : null;
-
-  if (currentUser && actionBtn) {
-    const userContainer = document.createElement('div');
-    userContainer.style.display = 'flex';
-    userContainer.style.alignItems = 'center';
-    userContainer.style.gap = '10px';
-
-    const displayName = currentUser.handle || currentUser.name || currentUser.email.split('@')[0];
-    userContainer.innerHTML = `
-      <span style="font-size: 14px; font-weight: 600; color: #fff;">${displayName}</span>
-      <button id="logout-btn" class="btn" style="cursor: pointer; padding: 6px 12px; font-size: 13px;">Log out</button>
-    `;
-
-    actionBtn.insertAdjacentElement('afterend', userContainer);
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('gpuse_current_user');
-      window.location.reload();
-    });
-  }
-
   const tableWrap = document.querySelector('.table-wrap');
   const table = tableWrap ? tableWrap.querySelector('table') : null;
   const actionsWrap = document.querySelector('.actions');

@@ -1,28 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const currentUser = JSON.parse(localStorage.getItem('gpuse_current_user') || 'null');
-  const headerNav = document.querySelector('header.nav');
-  const authBtn = headerNav ? headerNav.querySelector('a.btn-primary[href="login.html"], a[href="login.html"]') : null;
-
-  if (currentUser && authBtn) {
-    const userContainer = document.createElement('div');
-    userContainer.style.display = 'flex';
-    userContainer.style.alignItems = 'center';
-    userContainer.style.gap = '10px';
-
-    const displayName = currentUser.handle || currentUser.name || currentUser.email.split('@')[0];
-    userContainer.innerHTML = `
-      <span style="font-size: 14px; font-weight: 600; color: #fff;">${displayName}</span>
-      <button id="logout-btn" class="btn" style="cursor: pointer; padding: 6px 12px; font-size: 13px;">Log out</button>
-    `;
-
-    authBtn.replaceWith(userContainer);
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('gpuse_current_user');
-      window.location.reload();
-    });
-  }
-
   const searchInput = document.querySelector('.search-input');
   const findGpuBtn = document.querySelector('.search-row .btn-primary');
   const chips = document.querySelectorAll('.chips a');

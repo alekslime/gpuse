@@ -1,2 +1,6 @@
 # Wrangler local state (deploy cache, dev sessions) — never commit
 .wrangler/
+
+server/bin/
+server/obj/
+*.db
